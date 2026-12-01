@@ -26,6 +26,19 @@ def get_global_claude_skills_dir() -> Path:
     return home / ".claude" / "skills"
 
 
+def copy_skills(dest_root: Path) -> list[str]:
+    """Copia todas as skills válidas (incluindo arquivos auxiliares) para dest_root."""
+    dest_root.mkdir(parents=True, exist_ok=True)
+    ignore = shutil.ignore_patterns("*.test.cjs", "__pycache__", "*.pyc")
+    skills_copied = []
+    for skill_path in sorted(SKILLS_DIR.iterdir()):
+        if skill_path.is_dir() and (skill_path / "SKILL.md").exists():
+            dest = dest_root / skill_path.name
+            shutil.copytree(skill_path, dest, dirs_exist_ok=True, ignore=ignore)
+            skills_copied.append(f"/{skill_path.name}")
+    return skills_copied
+
+
 def install_global_skills() -> None:
     """Instala a família de skills na pasta global do usuário."""
     target_dir = get_global_claude_skills_dir()
@@ -35,17 +48,7 @@ def install_global_skills() -> None:
         print(f"❌ Erro: Diretório de skills não encontrado em {SKILLS_DIR}")
         sys.exit(1)
 
-    target_dir.mkdir(parents=True, exist_ok=True)
-
-    skills_installed = []
-    for skill_path in SKILLS_DIR.iterdir():
-        if skill_path.is_dir():
-            dest = target_dir / skill_path.name
-            dest.mkdir(parents=True, exist_ok=True)
-            skill_file = skill_path / "SKILL.md"
-            if skill_file.exists():
-                shutil.copy2(skill_file, dest / "SKILL.md")
-                skills_installed.append(f"/{skill_path.name}")
+    skills_installed = copy_skills(target_dir)
 
     print("✅ Skills globais instaladas com sucesso!")
     print(f"👉 Comandos disponíveis em qualquer projeto: {', '.join(skills_installed)}")
@@ -120,15 +123,8 @@ def setup_project(
     # 4. Skills locais no projeto (para versionamento no Git do time)
     if include_local_skills:
         local_skills_dir = target_path / ".claude" / "skills"
-        local_skills_dir.mkdir(parents=True, exist_ok=True)
         if SKILLS_DIR.exists():
-            for skill_path in SKILLS_DIR.iterdir():
-                if skill_path.is_dir():
-                    dest = local_skills_dir / skill_path.name
-                    dest.mkdir(parents=True, exist_ok=True)
-                    skill_file = skill_path / "SKILL.md"
-                    if skill_file.exists():
-                        shutil.copy2(skill_file, dest / "SKILL.md")
+            copy_skills(local_skills_dir)
             print("  ✓ Skills do Claude Code copiadas para '.claude/skills/' (pronto para git commit)")
 
     print(f"\n🎉 Projeto '{proj_name}' configurado com sucesso com o Método Empírico!")

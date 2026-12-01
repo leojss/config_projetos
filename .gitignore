@@ -37,3 +37,6 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Testes internos de scripts auxiliares de skills
+.claude/skills/**/*.test.cjs

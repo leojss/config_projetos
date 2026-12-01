@@ -27,7 +27,8 @@ O método substitui o *vibe coding* (interações caóticas e improvisadas que g
 │       ├── debug/SKILL.md              # /debug: Ciclo de 6 passos (sintoma -> causa-raiz -> teste regressão)
 │       ├── refatoracao/SKILL.md        # /refatoracao: Refatoração segura com baseline e testes intactos
 │       ├── testes/SKILL.md             # /testes: Matriz de testes (happy path, edge cases) anti-viés
-│       └── revisao-experimento/SKILL.md# /revisao-experimento: Shift-left e auditoria prévia do experimento
+│       ├── revisao-experimento/SKILL.md# /revisao-experimento: Shift-left e auditoria prévia do experimento
+│       └── security-audit/             # /security-audit: Revisão e auditoria completa de segurança e vulnerabilidades
 │
 └── templates/                          # Templates de Documentação e Governança
     ├── CLAUDE_PYTHON_TEMPLATE.md       # Modelo de CLAUDE.md para repositórios Python
@@ -46,7 +47,7 @@ As skills já estão na pasta `.claude/skills/` deste repositório. Ao abrir o C
 ```bash
 claude
 ```
-O Claude Code já terá acesso imediato aos comandos `/experimento`, `/feature`, `/debug`, `/refatoracao`, `/testes` e `/revisao-experimento`.
+O Claude Code já terá acesso imediato aos comandos `/experimento`, `/feature`, `/debug`, `/refatoracao`, `/testes`, `/revisao-experimento` e `/security-audit`.
 
 ### Opção 2: Uso Global (Disponível em Qualquer Projeto na sua Máquina)
 Para ter essas skills disponíveis em **qualquer terminal e projeto Python da sua máquina**, copie a pasta de skills para o seu diretório home de configuração:
